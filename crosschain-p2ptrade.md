@@ -11,7 +11,7 @@ Algorithm
 
 opcodes and altchain special rules
 ==================================
-* ```bitcointxid``` evaluates to true if txid (and blankhash is equal to tx body) are in bitcoin blockchain (altchain client must consult bitcoin for that).
+* ```bitcointxid``` evaluates to true if txid (and blankhash is equal to tx body) are in bitcoin blockchain (altchain client must consult bitcoin for that) and it's outputs are spendable (ie verify it's standard tx).
 * The transaction is constructed in such a way it is valid to be included in altchain ledger even if there is no matching ```txid/blankhash``` in bitcoin
 * It's outputs are not spendable and inputs are free to be spent by another tx (i know, ugly!) until bitcoin txid confirmed "freezes" the tx (at which point it consumes inputs, and it's outputs become spendable).
 * Optionally there could be bitcoin block# parameter at which point the freeze occur (effectively dictating number of confirms).
