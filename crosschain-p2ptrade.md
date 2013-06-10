@@ -9,8 +9,8 @@ Algorithm
 * Altchain counterparty computes hash of the blanked body, call it ```blankhash```, and constructs transaction with special ```bitcointxid blankhash txid``` opcode. Broadcasts the transaction to altchain.
 * Bitcoin party waits for altchain tx to confirm and verify its outputs are proper, at that point it releases the "uncensored" tx so altchain user receives the bitcoin funds and enables the altchain tx at the same time (this is the atomic point).
 
-Bitcointxid opcode and altchain special rules
-=============================================
+opcodes and altchain special rules
+==================================
 * ```bitcointxid``` evaluates to true if txid (and blankhash is equal to tx body) are in bitcoin blockchain (altchain client must consult bitcoin for that).
 * The transaction is constructed in such a way it is valid to be included in altchain ledger even if there is no matching ```txid/blankhash``` in bitcoin
 * It's outputs are not spendable and inputs are free to be spent by another tx (i know, ugly!) until bitcoin txid confirmed "freezes" the tx (at which point it consumes inputs, and it's outputs become spendable).
