@@ -1,0 +1,2 @@
+
+Color definition management component is used to maintain information about colors known to client. It would allow one to add new color definition, starting a process of initialization/import. It might need to be able to verify signatures from issuer, coloring rating agency, monitor for possible conflicts.
