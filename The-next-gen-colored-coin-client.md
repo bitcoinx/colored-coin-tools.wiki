@@ -1,6 +1,3 @@
-
-# The next gen colored coin client
-
 ## Features
 
 Existing colored coin clients: WebcoinX, ArmoryX, bitpaint.py.
