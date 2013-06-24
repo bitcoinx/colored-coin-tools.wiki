@@ -1,3 +1,3 @@
-Welcome to the colored-coin-tools wiki!
+[[Our new client]]
 
 [[Define Coloring]]
