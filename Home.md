@@ -1,3 +1,3 @@
-[The next gen colored coin client]
+[[The next gen colored coin client]]
 
 [[Define Coloring]]
