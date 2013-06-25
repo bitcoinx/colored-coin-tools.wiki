@@ -9,5 +9,6 @@ For example, Armory [PyTx](https://github.com/etotheipi/BitcoinArmory/blob/4d1b2
 Other candindates:
 
  * Electrum
+ * https://github.com/richardkiss/pycoin
 
 TODO: find which one is the best
