@@ -8,7 +8,7 @@ For example, Armory [PyTx](https://github.com/etotheipi/BitcoinArmory/blob/4d1b2
 
 Other candindates:
 
- * Electrum
+ * Electrum has wallet and tx manipulation more-or-less self contained, [see here](https://github.com/spesmilo/electrum/blob/master/lib/bitcoin.py)
  * https://github.com/richardkiss/pycoin
 
 TODO: find which one is the best
