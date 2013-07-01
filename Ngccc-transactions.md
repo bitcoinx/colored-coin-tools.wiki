@@ -12,3 +12,13 @@ Other candindates:
  * https://github.com/richardkiss/pycoin
 
 TODO: find which one is the best
+
+---
+
+I [Plazmotech] checked out Electrum, and what they provided, I would say, is sub par for a Coloured Coin client. Firstly, the quantity of external libraries and files it requires are too big to do such a simple task. Take a look [here](https://github.com/Plazmotech/Coloured-Coin-Client-Test).
+
+Now, I don't know much about Coloured Coins, however, I believe the format it outputs is NOT ideal for Coloured Coin Tracing. The reason is, Electrum does not output the transaction in standard JSON transaction notation, (showing the inputs and the outputs value), but only shows how many coins went to each output.
+
+Again, I don't know much about Coloured Coins but I believe this will make a difficult environment to work with.
+
+Now we need someone to check PyCoin, or develop a good algorithm and writing it themselves.
