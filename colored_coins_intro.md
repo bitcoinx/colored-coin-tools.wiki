@@ -1,4 +1,4 @@
-# Introduction to colored coins
+# The theory of colored coins
 
 ## Overview
 
@@ -25,4 +25,60 @@ Color is defined using a **color kernel** function, which is applied to each tra
 where `CK` is a color kernel, `tx` is a particular transaction, `tx_in_cvalues` is a vector of colorvalues of outputs references by transaction's inputs, and `tx_out_cvalues` is a vector of colorvalues of transaction's outputs.
 
 (Note: This is similar to Bitcoin transaction validation: to check whether transaction is valid we only need to check that all of its inputs are valid, and that transaction itself is well-formed, has correct scripts and generally follows the rules.)
+
+Since we cannot obtain colorvalue of an input of coinbase transaction, we assume that it has special `null` color value. We can compute colorvalues for all transaction outputs in a certain transaction graph by applying color kernel to each transaction in that graph.
+
+## Parametrized color kernels
+
+Of course, it would be useful to introduce some scheme which would allow anyone to create as many colors as he needs. To do this, we will define parametrized color kernels: concrete color kernel for a concrete color will be obtained when one provides all necessary parameters.
+
+Typically, a _genesis transaction output_ serves as a parameter: that is, colored coins will be "injected" into a blockchain via a particular transaction output, and from that point they can be further transferred and distributed. Usually we call this act 'issuance', and a party which performs it is an issuer. (It is similar to issuance of securities.)
+
+### Order-based coloring
+
+
+One example of a parametrized color kernel is _order-based coloring_. To find colorvalue of an output, we first need to identify a set of inputs which match it. To do this, we represent each input and output as segments on a line.
+
+Input `i` is represented by a segment `[a(i), b(i)]` which starts where previous input's segment ends: `a(i) = b(i-1)` and its length equals its value: `b(i) - a(i) = value(i)`. For the first input, `a(0) = 0`, i.e. it starts at origin.
+
+In a same way, output `j` is represented by a segment `[c(j), d(j)]`, which starts where previous output's segment ends.
+
+Now we can defined that input i matches output j if their segments overlap.
+
+If all inputs which match output j have non-zero colorvalues, then output j has colorvalue which equals its value in satoshi. Otherwise, it has `null` colorvalue.
+
+_Order-based coloring_ is simple and straightforward, but it has certain disadvantages. First, to represent small colorvalues we need to create outputs with small amounts of satoshis in them, but such outputs are currently discouraged by Bitcoin nodes as they can be used to create large amounts of unspent transaction outputs ("dust") which can strain nodes' resources.
+
+Second problem is that it isn't possible to identify outputs which potentially have non-zero colorvalues by looking at a transaction in isolation, and for this reason thin clients which use backward scan approach have to traverse transaction graph simply to prove that transaction output is uncolored.
+
+For this reason, we introduce `padded order-based coloring` parametrized color kernel.
+
+### Padded order-based coloring
+
+To avoid problems with small-valued outputs, we can "pad" them, i.e. we will define colorvalue to be equal `(value -padding)` where value is value of output in satoshi, and `padding` is a parameter which is defined for a color.
+
+When `padding` is 0, we have simple order-based coloring (with an exception of more strict rules defined below). Setting padding to 10000 satoshi would allow us to avoid problems with existing anti-dust rules, as we won't have output values smaller than 10000.
+
+We need to adjust rules to take padding into account.
+
+First of all, if input/output has satoshi value (svalue) less or equal to `padding`, it is removed from consideration together with all subsequent inputs/outputs.
+
+Input `i` is represented by a segment [a(i), b(i)] where `a(0) = 0, a(i) = b(i-1)`, and `b(i) = a(i) + svalue(i) - padding`. In other words, length of a segment is `svalue(i)-padding`, which is equal to colorvalue of input i if it has non-null colorvalue.
+
+Likewise, output `j` is represented by a segment `[c(j), d(j)]` which is constructed using a similar rule.
+
+A sequence of outputs `j, j+1, ..., j + n` matches a sequence of inputs `i, i+1, ..., i + m` if `a(i) = c(j)` and `b(i + m) = d(j + n)`, that is, segment which is spanned by a sequence of outputs is same as a segment which is spanned by a sequence of inputs.
+
+If all inputs within this sequence has non-null colorvalues, then each output in a sequence has colorvalue which equals `svalue(j) - padding` for output j.
+
+Let's consider an example:
+
+   Input svalues: `[10001, 10002, 10003, 75555]`
+   Output svalues: `[10001, 10005, 65555]`
+   Input segments: `[ [0, 1], [1, 3], [3, 5], [5, 65560] ]`
+   Output segments; `[ [0, 1], [1, 5], [5, 55560] ]`
+   Input colorvalues: `[null, 2, 3, null]`
+   Output colorvalues: `[null, 5, null]`
+
+Second output is matched by a sequence of second and third outputs, as they occupy segment [1, 5]. As both inputs have non-null colorvalues, second output has non-null colorvalue which equals 5.
 
