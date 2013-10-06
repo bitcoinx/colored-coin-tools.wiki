@@ -2,15 +2,15 @@
 
 ## Overview
 
-Colored coins is a concept which allows one to associated additional properties with transaction outputs ("coins") in context of Bitcoin-like blockchain. This can be used to represent ownership of external objects within the blockchain (similar to Bitcoin [Smart Property](https://en.bitcoin.it/wiki/Smart_Property) concept), and particularly it can be used for issuance of securities (such as stocks and bonds), private currencies, etc.
+Colored coins is a concept which allows one to associated additional properties with transaction outputs ("coins") in context of Bitcoin-like blockchain. This can be used to represent ownership of external objects within the blockchain (similar to Bitcoin [Smart Property](https://en.bitcoin.it/wiki/Smart_Property) concept), and, particularly, it can be used for issuance of securities (such as stocks and bonds), private currencies, etc.
 
-When transaction output with additional properties associated with it is spent in a transaction, these properties might be transferred to outputs of that transaction. A special set of rules is used to determine whether and how this transfer happens. (_Coloring kernel_, see below.)
+When a transaction output which has additional properties associated with it is spent in a transaction, these properties might be transferred to outputs of that transaction. A special set of rules (_color kernel_, see below) is used to determine whether and how this transfer happens. 
 
-Thus we can assume that a party which is able to spend a transaction output which additional property associated with it is the current owner of that property, and when he spends that transaction output he transfers that property to a different party.
+Thus, we can assume that a party which is able to spend a transaction output which has an additional property associated with it is the current owner of that property, and when he spends that transaction output he transfers ownership of that property to a different party.
 
 ## Formal definition
 
-Please note that "colored coins" is not a particular technology, it is a concept which can be applied to any particular technology based on ideas mentioned in the "overview" section.
+(Please note that "colored coins" is not a particular technology, it is a concept which can be applied to any particular technology based on ideas mentioned in the "overview" section.)
 
 **Color** associates certain additional properties with transaction outputs from a particular blockchain/transaction graph. This additional property is called **colorvalue**. Each output of each valid transaction has a certain permanent colorvalue.
 
@@ -20,11 +20,11 @@ _Example_: Suppose Issuer defined color `gold` for Bitcoin blockchain. He associ
 
 Color is defined using a **color kernel** function, which is applied to each transaction independently. Output of this function depends only on a transaction which is being considered and colorvalues of inputs of this transaction. I.e.
 
-    CK: (tx, tx_in_cvalues)->tx_out_cvalues`
+    CK: (tx, tx_in_cvalues)->tx_out_cvalues
 
 where `CK` is a color kernel, `tx` is a particular transaction, `tx_in_cvalues` is a vector of colorvalues of outputs references by transaction's inputs, and `tx_out_cvalues` is a vector of colorvalues of transaction's outputs.
 
-(Note: This is similar to Bitcoin transaction validation: to check whether transaction is valid we only need to check that all of its inputs are valid, and that transaction itself is well-formed, has correct scripts and generally follows the rules.)
+(Note: This is similar to Bitcoin transaction validation: to check whether transaction is valid we only need to check that all of its inputs are valid, and that transaction itself is well-formed, has correct scripts and generally follows the rules. It cannot be influenced by transactions it doesn't depend on.)
 
 Since we cannot obtain colorvalue of an input of coinbase transaction, we assume that it has special `null` color value. We can compute colorvalues for all transaction outputs in a certain transaction graph by applying color kernel to each transaction in that graph.
 
@@ -36,8 +36,7 @@ Typically, a _genesis transaction output_ serves as a parameter: that is, colore
 
 ### Order-based coloring
 
-
-One example of a parametrized color kernel is _order-based coloring_. To find colorvalue of an output, we first need to identify a set of inputs which match it. To do this, we represent each input and output as segments on a line.
+One example of a parametrized color kernel is _order-based coloring_. To find colorvalue of an output, we first need to identify a set of inputs which match it. To do this, we represent each input and output as a segment on a line.
 
 Input `i` is represented by a segment `[a(i), b(i)]` which starts where previous input's segment ends: `a(i) = b(i-1)` and its length equals its value: `b(i) - a(i) = value(i)`. For the first input, `a(0) = 0`, i.e. it starts at origin.
 
@@ -45,17 +44,17 @@ In a same way, output `j` is represented by a segment `[c(j), d(j)]`, which star
 
 Now we can defined that input i matches output j if their segments overlap.
 
-If all inputs which match output j have non-zero colorvalues, then output j has colorvalue which equals its value in satoshi. Otherwise, it has `null` colorvalue.
+If all inputs which match output j have non-null colorvalues, then output j has colorvalue which equals its value in satoshi. Otherwise, it has `null` colorvalue.
 
-_Order-based coloring_ is simple and straightforward, but it has certain disadvantages. First, to represent small colorvalues we need to create outputs with small amounts of satoshis in them, but such outputs are currently discouraged by Bitcoin nodes as they can be used to create large amounts of unspent transaction outputs ("dust") which can strain nodes' resources.
+_Order-based coloring_ is simple and straightforward, but it has certain disadvantages. First, we need transaction outputs with small amounts of satoshis in them to represent small colorvalues, but such outputs are currently discouraged by Bitcoin nodes as they can be used to create large amounts of unspent transaction outputs ("dust") which can strain nodes' resources.
 
-Second problem is that it isn't possible to identify outputs which potentially have non-zero colorvalues by looking at a transaction in isolation, and for this reason thin clients which use backward scan approach have to traverse transaction graph simply to prove that transaction output is uncolored.
+Second problem is that it isn't possible to identify outputs which potentially have non-null colorvalues by considering a transaction in isolation, and for this reason thin clients which use backward scan to find colorvalues have to do this scan for uncolored outputs (ones having null colorstate), which can be very computationally expensive.
 
 For this reason, we introduce `padded order-based coloring` parametrized color kernel.
 
 ### Padded order-based coloring
 
-To avoid problems with small-valued outputs, we can "pad" them, i.e. we will define colorvalue to be equal `(value -padding)` where value is value of output in satoshi, and `padding` is a parameter which is defined for a color.
+To avoid problems with small-valued outputs, we can "pad" them, i.e. we will define colorvalue to be equal `(value - padding)` where value is a satishi value of an output, and `padding` is a parameter which is defined for a color.
 
 When `padding` is 0, we have simple order-based coloring (with an exception of more strict rules defined below). Setting padding to 10000 satoshi would allow us to avoid problems with existing anti-dust rules, as we won't have output values smaller than 10000.
 
@@ -67,9 +66,9 @@ Input `i` is represented by a segment [a(i), b(i)] where `a(0) = 0, a(i) = b(i-1
 
 Likewise, output `j` is represented by a segment `[c(j), d(j)]` which is constructed using a similar rule.
 
-A sequence of outputs `j, j+1, ..., j + n` matches a sequence of inputs `i, i+1, ..., i + m` if `a(i) = c(j)` and `b(i + m) = d(j + n)`, that is, segment which is spanned by a sequence of outputs is same as a segment which is spanned by a sequence of inputs.
+A sequence of outputs `j, j+1, ..., j+n` matches a sequence of inputs `i, i+1, ..., i+m` if `a(i) = c(j)` and `b(i + m) = d(j + n)`; that is, segment which is spanned by a sequence of outputs is same as a segment which is spanned by a sequence of inputs.
 
-If all inputs within this sequence has non-null colorvalues, then each output in a sequence has colorvalue which equals `svalue(j) - padding` for output j.
+If all inputs within this sequence have non-null colorvalues, then each output in a sequence has colorvalue which equals `svalue(j) - padding` for output j.
 
 Let's consider an example:
 
