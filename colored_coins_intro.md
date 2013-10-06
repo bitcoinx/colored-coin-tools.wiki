@@ -18,3 +18,7 @@ In other words, we can define `colorvalue` as a function of two parameters: tran
 
 _Example_: Suppose Issuer defined color `gold` for Bitcoin blockchain. He associates a certain contract with that color, for example, he might offer redemption for physical gold. (Redemption procedure will be described below.) Thus this color `gold` has a certain meaning now: if `txout` is an unspent transaction output within the Bitcoin blockchain and `colorvalue(txout, gold) = x`, then Issuer owes `x` grams of gold to a party which controls `txout`.
 
+Color is defined using a **color kernel** function, which is applied to each transaction independently. Output of this function depends only on a transaction which is being considered and colorvalues of inputs of this transaction. I.e. `CK: (tx, tx_in_cvalues)->tx_out_cvalues` where `CK` is a color kernel, `tx` is a particular transaction, `tx_in_cvalues` is a vector of colorvalues of outputs references by transaction's inputs, and `tx_out_cvalues` is a vector of colorvalues of transaction's outputs.
+
+(Note: This is similar to Bitcoin transaction validation: to check whether transaction is valid we only need to check that all of its inputs are valid, and that transaction itself is well-formed, has correct scripts and generally follows the rules.)
+
