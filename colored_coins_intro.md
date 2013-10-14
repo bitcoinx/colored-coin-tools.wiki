@@ -72,12 +72,13 @@ If all inputs within this sequence have non-null colorvalues, then each output i
 
 Let's consider an example:
 
-    Input svalues: `[10001, 10002, 10003, 75555]`
-    Output svalues: `[10001, 10005, 65555]`
-    Input segments: `[ [0, 1], [1, 3], [3, 5], [5, 65560] ]`
-    Output segments; `[ [0, 1], [1, 5], [5, 55560] ]`
-    Input colorvalues: `[null, 2, 3, null]`
-    Output colorvalues: `[null, 5, null]`
+    Input svalues: [10001, 10002, 10003, 75555]
+    Output svalues: [10001, 10005, 65555] 
+               (10000 satoshi went into a fee)
+    Input segments: [ [0, 1], [1, 3], [3, 6], [6, 65561] ]
+    Output segments: [ [0, 1], [1, 6], [6, 55561] ]
+    Input colorvalues: [null, 2, 3, null]
+    Output colorvalues: [null, 5, null]
 
 Second output is matched by a sequence of second and third outputs, as they occupy segment [1, 5]. As both inputs have non-null colorvalues, second output has non-null colorvalue which equals 5.
 
