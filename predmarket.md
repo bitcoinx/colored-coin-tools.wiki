@@ -25,6 +25,7 @@ Thus he gets 1.02 BTC from market participants. He needs to return 1 BTC when ou
 
 
 Now let's compare this to other similar constructs:
+
 `1.` Compared to betting sites like bitbet.us and betsofbitco.in there are no artificial bullshit constructs like "time weight".
 You can make a bet at any time buy buying and selling on the market and you know how much you can win or lose exactly.
 Also it is possible to exit early. Say, you can purchase Y-bond when there is a lot of uncertainty for 0.55 BTC.
