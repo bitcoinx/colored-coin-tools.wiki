@@ -13,8 +13,8 @@ Thus we need to incorporate initial margin into contract.
 
 So we'll issue two kinds of coins with value calculated using this formula:
 
-   LONG-CFD price = I + Q(P_e - P_s)
-   SHORT-CFD price = I + Q(P_s - P_e)
+    LONG-CFD price = I + Q(P_e - P_s)
+    SHORT-CFD price = I + Q(P_s - P_e)
 
 Where:
     I: initial margin
@@ -41,7 +41,7 @@ Issuer/operator must pick some reasonable stop-loss and take-profit conditions.
 
 Let's get back to formula:
 
-   LONG-CFD price = I + Q(P_e - P_s)
+    LONG-CFD price = I + Q(P_e - P_s)
 
 Price goes to zero when `P_e = P_s - I/Q`. This is an equivalent of stop-loss price (and take-profit  price for SHORT-CFD).
 If we want an equivalent of stop-loss at 25% price fall we should set `I = Q*P_s*0.25`.
@@ -52,8 +52,8 @@ In general, if we want settlement to be exact in price range `(1-k)*P_s...(1+k)*
 
 Thus 
 
-    LONG-CFD price = Q*(k*P_s + P_e - P_s)
-    SHORT_CFD price = Q*(k*P_s + P_s - P_e)
+     LONG-CFD price = Q*(k*P_s + P_e - P_s)
+     SHORT_CFD price = Q*(k*P_s + P_s - P_e)
 
 It is possible to use escrow/primary dealers construct just like with prediction market:
 issuer will provide a pair of CFDs for `2 * Q* k * P_s` BTC in escrow.
@@ -85,9 +85,9 @@ I need 12.5 BTC to buy $100 USD, so in the end my profit is:
 
      11 BTC   (from customer)
     + 5  BTC  (sold CFD)
-   - 2.5 BTC (bought CFD)
-   -12.5 BTC (bought 100 USD @8)
-    = 1 BTC 
+    - 2.5 BTC (bought CFD)
+    -12.5 BTC (bought 100 USD @8)
+     = 1 BTC 
 
 Exactly as planned.
 
