@@ -2,7 +2,7 @@
 
 ## Overview
 
-Colored coins is a concept which allows one to associated additional properties with transaction outputs ("coins") in context of Bitcoin-like blockchain. This can be used to represent ownership of external objects within the blockchain (similar to Bitcoin [Smart Property](https://en.bitcoin.it/wiki/Smart_Property) concept), and, particularly, it can be used for issuance of securities (such as stocks and bonds), private currencies, etc.
+Colored coins is a concept which allows one to associate additional properties with transaction outputs ("coins") in context of Bitcoin-like blockchain. This can be used to represent ownership of external objects within the blockchain (similar to Bitcoin [Smart Property](https://en.bitcoin.it/wiki/Smart_Property) concept), and, particularly, it can be used for issuance of securities (such as stocks and bonds), private currencies, etc.
 
 When a transaction output which has additional properties associated with it is spent in a transaction, these properties might be transferred to outputs of that transaction. A special set of rules (_color kernel_, see below) is used to determine whether and how this transfer happens. 
 
