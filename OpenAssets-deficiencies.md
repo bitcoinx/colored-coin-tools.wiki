@@ -10,7 +10,7 @@ Problems largely stem from the fact that the protocol was finalized before it wa
  * Flavien Charlon [requested feedback](https://www.mail-archive.com/bitcoin-development%40lists.sourceforge.net/msg04634.html) for an OBC-based version of OpenAssets (which was radically different from the modern version) on April 6, 2014.
  * This version was harshly criticized by Bitcoin mailing list participants.
  * [A week later](https://www.mail-archive.com/bitcoin-development%40lists.sourceforge.net/msg04822.html), on April 11, Flavien have proposed a version which encodes color values in OP_RETURN output, which is the same protocol which is in use now.
- * A live version of CoinPrism was launched on [May 14](http://www.reddit.com/r/Bitcoin/comments/25j3fz/coinprismcom_coloredcoins_are_now_live/), but no source code was provied. 
+ * A live version of CoinPrism was launched on [May 14](http://www.reddit.com/r/Bitcoin/comments/25j3fz/coinprismcom_coloredcoins_are_now_live/), but no source code was provided. 
  * Particularly, there was no thin client code (CoinPrism backend was a full node), so thin client code efficiency could not be assessed.
 
 Obviously, backwards-incompatible changes to the protocol could not be recommended after the live launch.
