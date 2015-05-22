@@ -65,7 +65,7 @@ Genesis-based and address-based issuance methods have been extensively discussed
 
 A clear solution to this problem was [proposed by Albert Hendriks](https://github.com/bitcoinx/colored-coin-tools/wiki/Define-coloring) in the April of 2013: he proposed to separate a notion of "color" and "asset". A color is a single, distinguishable batch of colored coins created in a single genesis transaction, and thus finite by definition. An asset is a set of colors.
 
-This allowed an unificiation of genesis-based and address-based approaches: colors are issued in genesis transactions, but asset can be assoicated with a particular address (or scriptPubKey), and thus client software can automatically identify all colors associated with a particular asset.
+This allowed an unification of genesis-based and address-based approaches: colors are issued in genesis transactions, but asset can be associated with a particular address (or scriptPubKey), and thus client software can automatically identify all colors associated with a particular asset.
 
 Early versions of OpenAssets protocol had a notion of non-reissuable colors (particularly, those which were co-authored by Vitalik Buterin), but this was removed in the final version of the protocol.
 
@@ -73,13 +73,13 @@ Early versions of OpenAssets protocol had a notion of non-reissuable colors (par
 
 Many applications require assets to be unique, e.g. when a colored coin is associated with a particular physical object. One example is a smart property: a device which can only controlled by its owner, who is identified by cryptographic means. Another example is property registry: a person who owns a real estate title can authenticate himself by cryptographical means.
 
-The whole point of using Bitcoin protocol for this kind of applications is that it enforces uniqueness during transfers (by preventing double-spending), thus making ownership tokens transferrable (and thus sellable).
+The whole point of using Bitcoin protocol for this kind of applications is that it enforces uniqueness during transfers (by preventing double-spending), thus making ownership tokens transferable (and thus sellable).
 
 This means that OpenAssets, which lacks a notion of unique assets, is unsuitable for this kind of applications. The fact that the issuer might destroy his private key is not a solution, as it's not possible to enforce or guarantee that. And if the issuer is able to issue more colored coins, he retains a control of the property, and thus make colored coin ownership tracking method no better than a centralized ownership tracking.
 
-Let's consider a concrete example: In cases with genesis-based colored coins, a car manufacturer can embed a genesis hash (which identifies the color) into car's ownerhship check chip. Ownership token can later be transferred to the buyer, and nobody, nor even car manufacturer will be able to override this without removing the chip.
+Let's consider a concrete example: In cases with genesis-based colored coins, a car manufacturer can embed a genesis hash (which identifies the color) into car's ownership check chip. Ownership token can later be transferred to the buyer, and nobody, nor even car manufacturer will be able to override this without removing the chip.
 
-On the other hand, address-based colored coin protocols, such as OpenAssets, leave a back door: the original issuer might retain a private key which can be used to create additional tokens, indistinghishable from the original one on the protocol level. The issuer might claim that the private key was destroyed, but this cannot be enforced. Even if the issuer willingly tries to destoy the private key, there is a number of ways how it might be leaked at later time:
+On the other hand, address-based colored coin protocols, such as OpenAssets, leave a back door: the original issuer might retain a private key which can be used to create additional tokens, indistinguishable from the original one on the protocol level. The issuer might claim that the private key was destroyed, but this cannot be enforced. Even if the issuer willingly tries to destroy the private key, there is a number of ways how it might be leaked at later time:
 
  * the device which was used to create colored coins might be compromised
  * private key might remain on the device due to a hardware or software defect
@@ -95,13 +95,13 @@ Some assets are valuable only as long as they exist in finite amounts. Some exam
 1. limited issue music album licenses
 2. closed club membership cards
 3. a currency which is deliberately in a finite supply
-4. non-dilutable shares
+4. non-diluteable shares
 
 Note that in these examples issuer of the coins has no special role after the coins were distributed, as these coins aren't supposed to be redeemed. Thus an argument that "you have to trust the issuer anyway" is not applicable here. 
 
 Indeed, a closed club members might want to use colored coins specifically if they do not want for originator to have any special powers. After colored coins are created and distributed, club members can check each others card without issuer's involvement.
 
-In the fourth example, nominally the company itself it the issuer, but in practice, there is always a physical person who has a higher degree of control over the process. For example, a CTO migth prepare software and hardware used for issuance, and he might save a private key (e.g. using a modified version of software) in order to have a backdoor. If a shareholder agreement specifies that a finited number of non-dilutable shares will be issued, and at later point a CTO, in disagreement with with other shareholders, issue additional shares, a colored coin based shareholder registry will be considered invalid.
+In the fourth example, nominally the company itself it the issuer, but in practice, there is always a physical person who has a higher degree of control over the process. For example, a CTO might prepare software and hardware used for issuance, and he might save a private key (e.g. using a modified version of software) in order to have a backdoor. If a shareholder agreement specifies that a finite number of non-diluteable shares will be issued, and at later point a CTO, in disagreement with with other shareholders, issue additional shares, a colored coin based shareholder registry will be considered invalid.
 
 #### Problem 3: private key leak makes owner registry useless
 
@@ -114,13 +114,13 @@ This is already a bad scenario (as we will demonstrate in the next section, it i
 Normally we'd like to separate legitimate coins which were issued by the company itself and represent claims on its assets from fake coins created by the attacker. But OpenAssets protocol deliberately does not distinguish different issues of colored coins. Which means that:
 
 1. Neither merchants nor users can check whether coins they have in the wallet are fake or not. They will need a special "forensic" client to be able to do so.
-2. The contract which is signed by the issuer cannot be restricted to legitimate coins only, which means that company's liabilities can exceed its assets by many order of mangitude, which means that legitimate owners might be diluted (unless the court can recorginize the fake coins and specify that they do not represent valid claims).
+2. The contract which is signed by the issuer cannot be restricted to legitimate coins only, which means that company's liabilities can exceed its assets by many order of magnitude, which means that legitimate owners might be diluted (unless the court can recognize the fake coins and specify that they do not represent valid claims).
 3. Investigators and the court will have to use a special "forensic" OpenAssets client (or do manual investigation using block explorer), as regular clients cannot distinguish different batches.
 4. Real and fake coins can be mixed. The court will have to define how this can be handled. 
 
-This means that in order to deal with a clean up after a private key leak, unless we want the legitimate currency owners to be diluteled (i.e. get tiny fraction of what they should own), the court/investigators/issuer will have to define a protocol which 1) differentiates between different batches and 2) can deal with the situation where coins from different batches are mixed. They will also have to implement this protocol in software.
+This means that in order to deal with a clean up after a private key leak, unless we want the legitimate currency owners to be diluted (i.e. get tiny fraction of what they should own), the court/investigators/issuer will have to define a protocol which 1) differentiates between different batches and 2) can deal with the situation where coins from different batches are mixed. They will also have to implement this protocol in software.
 
-This means that by itself OpenAssets is very poorly prepared to deal with this situation, which is, unfortunatley, quite realistic, as cybersecurity risks cannot be fully eliminated.
+This means that by itself OpenAssets is very poorly prepared to deal with this situation, which is, unfortunately, quite realistic, as cybersecurity risks cannot be fully eliminated.
 
 It's worth noting that if we had to rely on issuer's trustworthiness and his ability to keep ownership database secure, we won't need colored coins in the first place.
 
@@ -133,7 +133,7 @@ OpenAssets protocol supports multi-sig scriptPubKeys, thus allowing configuratio
 
 But there is a problem that users have no power but to accept new issuance, as long as it is properly signed.
 
-We already described a problem in the previous section: private keys might be stolen. In case with OpenAssets, it leads to immediate, irrepearable damage.
+We already described a problem in the previous section: private keys might be stolen. In case with OpenAssets, it leads to immediate, irreparable damage.
 
 But as was established during colored coin research in 2012-2013, cybersecurity risks can be mitigated through issuance policies. E.g it can be defined that new batches become effective only 5 days after they were published on the blockchain.
 
