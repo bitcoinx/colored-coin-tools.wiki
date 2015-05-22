@@ -137,7 +137,7 @@ We already described a problem in the previous section: private keys might be st
 
 But as was established during colored coin research in 2012-2013, cybersecurity risks can be mitigated through issuance policies. E.g it can be defined that new batches become effective only 5 days after they were published on the blockchain.
 
-Let's consider the same scenario as was discussed in the previous section: Attacker, who have stolen issuing private keys, creates colored coins worth billions of US dollars. But he can't to exchange them to bitcoins immediately. After this illegitimate transaction is published on the blockchain, issuer have 5 days to mitigate the damage warning users, traders and merchants.
+Let's consider the same scenario as was discussed in the previous section: Attacker, who have stolen issuing private keys, creates colored coins worth billions of US dollars. But he can't exchange them to bitcoins immediately. After this illegitimate transaction is published on the blockchain, issuer have 5 days to mitigate the damage warning users, traders and merchants.
 
 Thus in this case the attack might lead to a disruption of service, but it won't lead to irreparable financial damage done to the company itself, traders, users and merchants.
 
