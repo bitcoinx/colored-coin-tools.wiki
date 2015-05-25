@@ -27,9 +27,9 @@ Obviously, backwards-incompatible changes to the protocol could not be recommend
 
 This means that client must know asset IDs and values of all inputs before it can validate a transaction.
 
-This can create a significant problem for thin clients, which would need to validate not just the asset they're receiving, but also all the assets it have ever interacted with via atomic swap transactions.
+This can create a significant problem for thin clients, which would need to validate not just the asset that they receive, but also all the assets that they have ever interacted with via atomic swap transactions.
 
-For example, suppose a wallet is optimized to work with a specific asset of a specific issuer, e.g. gold. But a gold coin it receives might have been bought for USD at some point of its history, and now this client needs to check both gold and USD asset history to validate this coin. Thus, in general case, amount of data which is sent for validation is unbound, even for a wallet which is designed to work with a limited number of assets.
+For example, suppose that a wallet is optimized to work with a specific asset of a specific issuer, e.g., gold. But a gold coin that it receives might have been bought for USD coloredcoin at some point of its history, and now this client needs to check both the gold and USD assets history to validate this coin. Thus, in the general case, amount of data which is sent for validation is unbound, even for a wallet which is designed to work with a limited number of assets.
 
 **Importance.** This deficiency creates a real, intractable problem for applications involving validation on resource-constrained devices, e.g. **smart property** and authentication/authorization-like applications, such as tickets, passes etc. Indeed, suppose a smart property device like a car grants access to a colored coin owner. When ownership is transferred, it needs to validate a coin. In a situation where a car was bought using an atomic swap transaction for gold, car's smart property chip will need to validate both car coin and gold coin, but gold transfer history might involve millions of transactions, and thus it might be not possible to validate it within a constrained memory available to the chip.
 
