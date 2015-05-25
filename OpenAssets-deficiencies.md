@@ -103,28 +103,28 @@ Indeed, a closed club members might want to use colored coins specifically if th
 
 In the fourth example, nominally the company itself is the issuer, but in practice, there is always a particular person who has a higher degree of control over the process. For example, a CTO may prepare software and hardware used for issuance, and he could save a private key (e.g. using a modified version of software) in order to have a backdoor. If a shareholder agreement specifies that a finite number of non-diluteable shares will be issued, and at later point the CTO issues additional shares (in disagreement with the other shareholders), a colored coin based shareholder registry may be considered invalid.
 
-#### Problem 3: private key leak makes owner registry useless
+#### Problem 3: private key leakage makes owner registry useless
 
 OpenAssets doesn't distinguish between different issuance batches on the protocol level. This means that additional batches created by an attacker who have stolen the issuing  private key(s) will be indistinguishable from the legitimate coins.
 
-Let's consider a concrete example: A company wants to create a new payment system, it issues OpenAssets colored coins and writes a legal contract that defines that these colored coins can be exchanged for US dollars. Colored coins go into circulation, and at some point later private key is stolen. Attacker creates colored coins worth billions of US dollars and tries to exchange them to bitcoins through anonymous exchanges. Fake US dollars flood the market, which soon gets noticed, exchanges are halted, merchants are notified that they should no longer accept this kind of US dollars and users are notified as well.
+Let's consider a concrete example: A company wants to create a new payment system. It issues OpenAssets colored coins and writes a legal contract that defines that these colored coins can be exchanged for US dollars. Colored coins go into circulation, and at a later point in time the private key that was used for issuance is stolen. The attacker creates colored coins worth billions of US dollars and tries to exchange them to bitcoins through anonymous exchanges. Fake US dollars flood the market, which soon get noticed. Exchanges are halted, merchants are notified that they should no longer accept this kind of USD coloredcoins, and users are notified as well.
 
 This is already a bad scenario (as we will demonstrate in the next section, it is preventable), but more importantly, OpenAssets makes damage control and liquidation hard or impossible.
 
-Normally we'd like to separate legitimate coins which were issued by the company itself and represent claims on its assets from fake coins created by the attacker. But OpenAssets protocol deliberately does not distinguish different issues of colored coins. Which means that:
+Normally we'd like to separate legitimate coins which were issued by the company itself (and represent claims on its assets) from fake coins created by the attacker. But OpenAssets protocol deliberately does not distinguish between different issuance instances of colored coins. This means that:
 
 1. Neither merchants nor users can check whether coins they have in the wallet are fake or not. They will need a special "forensic" client to be able to do so.
-2. The contract which is signed by the issuer cannot be restricted to legitimate coins only, which means that company's liabilities can exceed its assets by many order of magnitude, which means that legitimate owners might be diluted (unless the court can recognize the fake coins and specify that they do not represent valid claims).
-3. Investigators and the court will have to use a special "forensic" OpenAssets client (or do manual investigation using block explorer), as regular clients cannot distinguish different batches.
-4. Real and fake coins can be mixed. The court will have to define how this can be handled. 
+2. The contract which is signed by the issuer cannot be restricted to legitimate coins only, which means that company's liabilities can exceed its assets by many order of magnitude, and therefore the assets of the legitimate owners may become diluted (unless the court can recognize the fake coins and specify that they do not represent valid claims).
+3. Investigators and the court will have to use a special "forensic" OpenAssets client (or do a manual investigation that inspects the blockchain by using block explorers), as regular clients cannot distinguish different batches.
+4. Real and fake coins can be mixed. The court will have to define how this should be handled. 
 
-This means that in order to deal with a clean up after a private key leak, unless we want the legitimate currency owners to be diluted (i.e. get tiny fraction of what they should own), the court/investigators/issuer will have to define a protocol which 1) differentiates between different batches and 2) can deal with the situation where coins from different batches are mixed. They will also have to implement this protocol in software.
+This means that in order to deal with a clean up after a private key leak, and unless we want the legitimate currency owners to be diluted (i.e., get tiny fraction of what they should own), the court/investigators/issuer will have to define a protocol which 1) differentiates between different batches and 2) can deal with the situation where coins from different batches are mixed. They will also have to implement this protocol in software.
 
-This means that by itself OpenAssets is very poorly prepared to deal with this situation, which is, unfortunately, quite realistic, as cybersecurity risks cannot be fully eliminated.
+This means that by itself OpenAssets is very poorly prepared to deal with this situation, which is, unfortunately, quite realistic, as cybersecurity risks are very difficult to eliminate.
 
-It's worth noting that if we had to rely on issuer's trustworthiness and his ability to keep ownership database secure, we won't need colored coins in the first place.
+It is worth noting that if we had to rely on the issuer's trustworthiness and his ability to keep the ownership database secure, we wouldn't need colored coins in the first place.
 
-A fraudulent issuer might leak private keys on purpose, as it would allow him to steal the assets. In general it is a bad idea to let the person who owes you money to control the records which specifies how much he owes. While OpenAssets protocol doesn't allow the issuer to manipulate individual entries, it allows the issuer to poison the whole registry by leaking his private keys.
+A fraudulent issuer might leak private keys on purpose, as it would allow him to steal the assets. The underlying point here is this: it is a bad idea in general to let the person who owes you money to control the records which specifies how much he owes. While the OpenAssets protocol doesn't allow the issuer to manipulate individual entries, it allows the issuer to poison the whole registry by leaking his private keys.
 
 
 #### Problem 4: No fine grained control over issuance
