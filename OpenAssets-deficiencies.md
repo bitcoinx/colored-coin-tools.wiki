@@ -35,23 +35,23 @@ For example, suppose that a wallet is optimized to work with a specific asset of
 
 Similarly, when a ticket is bought for USD coloredcoin, the ticket verification device would need to go through the USD coloredcoin history, etc.
 
-Thus we can conclude that OpenAssets is not suitable for smart property and property market applications, which are considered one of the biggest practical colored coin applications.
+Thus it can be inferred that OpenAssets is unsuitable for smart property and property market applications, which are considered to be some of the most practical colored coins applications.
 
-But this also make it less useful for currency-like applications: if a currency based on OpenAssets protocol can't be used to buy smart property (unlike currency based on other colored coins protocols), it is less useful to end users.
+But this also make it less useful for currency-like applications: if a currency based on OpenAssets protocol can't be used to buy smart property (unlike currency based on other colored coins protocols), it is less useful to its end users.
 
-But even if we put smart property and similar applications aside, this deficiency can lead to a bad performance for all thin clients, as a wallet needs to validate even assets it haven't received. Thus quite likely mobile wallets built on top of OpenAssets protocol will have to resort to a centralized validation, which largely undermines the whole idea of using colored coins. (Why not just use SQL if you can't validate it anyway?)
+But even if we put smart property and similar applications aside, this deficiency can lead to a bad performance for all thin clients, as a wallet needs to validate even assets that it hasn't received. Thus it is quite likely mobile wallets built on top of OpenAssets protocol will have to resort to a centralized validation, which largely undermines the whole idea of using colored coins (why not just use SQL if you can't validate it anyway?).
 
-**Analysis & possible solutions.** The root cause is that OpenAssets input/output matching depends on colorvalues of inputs, and thus cannot be decided locally having only the transaction in question and its nearby transactions.
+**Analysis & possible solutions.** The root cause is that OpenAssets input/output matching depends on colorvalues of inputs, and thus cannot be decided locally having only the transaction in question and the transactions link to it.
 
  This could have been addressed on the protocol design stage: the problem could be avoided if marker output included not only output values, but also asserted input values, or just input/output grouping. In that case it could be possible to validate individual groups rather than a whole transaction at once.
 
-A protocol amendment can be made to make validation more permissive. This might lead to disagreement between old and new clients: old ones might not be able to see coins sent by new clients, which makes this protocol amendment problematic.
+A protocol amendment can be made to make validation more permissive. This might lead to disagreement between old and new clients: old clients might not be able to see coins sent by new clients, which makes this protocol amendment problematic.
 
 **Comparison to other protocols.** [The theory of colored coins](https://github.com/bitcoinx/colored-coin-tools/wiki/colored_coins_intro) article recommends to design color kernels in such a way that each color can be validated in separation, thus we can attribute this deficiency to a disrespect to established practices.
 
 Many of colored coins protocols, such as OBC, EPOBC and CoinSpark are free from this deficiency and allow validation to be performed for an individual color, or even on the output granularity.
 
-Moreover, OBC family of the protocols can be further improved with follow-the-satoshi approach, further reducing maximum proof size down to a level which is similar to what is required for SPV validation.
+Moreover, OBC family of the protocols can be further improved with follow-the-satoshi approach, reducing the maximum proof size down to a level which is similar to what is required for SPV validation.
 
 ### Lack of non-reissuable assets
 
