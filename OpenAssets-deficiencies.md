@@ -7,7 +7,7 @@ OpenAssets deficiencies are already a common knowledge among the people who work
 
 Problems largely stem from the fact that the protocol was finalized before it was carefully analyzed and reviewed by experts:
 
- * Flavien Charlon [requested feedback](https://www.mail-archive.com/bitcoin-development%40lists.sourceforge.net/msg04634.html) for an OBC-based version of OpenAssets (which was radically different from the modern version) on April 6, 2014.
+ * Flavien Charlon [requested feedback](https://www.mail-archive.com/bitcoin-development%40lists.sourceforge.net/msg04634.html) for an OBC-based version of OpenAssets (which was radically different from the current version) on April 6, 2014.
  * This version was harshly criticized by Bitcoin mailing list participants.
  * [A week later](https://www.mail-archive.com/bitcoin-development%40lists.sourceforge.net/msg04822.html), on April 11, Flavien have proposed a version which encodes color values in OP_RETURN output, which is the same protocol which is in use now.
  * A live version of CoinPrism was launched on [May 14](http://www.reddit.com/r/Bitcoin/comments/25j3fz/coinprismcom_coloredcoins_are_now_live/), but no source code was provided. 
@@ -19,7 +19,7 @@ Obviously, backwards-incompatible changes to the protocol could not be recommend
 
 ### Thin client efficiency: assets are not isolated from each other
 
-**Description.** OpenAssets protocol [requires](https://github.com/OpenAssets/open-assets-protocol/blob/master/specification.mediawiki#asset-transfer-outputs) client to validate all inputs and outputs of a transaction:
+**Description.** OpenAssets protocol [requires](https://github.com/OpenAssets/open-assets-protocol/blob/master/specification.mediawiki#asset-transfer-outputs) clients to validate all inputs and outputs of a transaction:
 
 > These two sequences are built by taking each input or output in order, each of them adding a number of asset units equal to their asset quantity. The process starts with the first input of the transaction and the first output after the marker output.
 
