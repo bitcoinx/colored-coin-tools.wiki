@@ -92,16 +92,16 @@ Thus we conclude that OpenAssets is fundamentally less secure for these kinds of
 
 Some assets are valuable only as long as they exist in finite amounts. Some examples:
 
-1. limited issue music album licenses
+1. limited issuance of music album licenses
 2. closed club membership cards
 3. a currency which is deliberately in a finite supply
 4. non-diluteable shares
 
-Note that in these examples issuer of the coins has no special role after the coins were distributed, as these coins aren't supposed to be redeemed. Thus an argument that "you have to trust the issuer anyway" is not applicable here. 
+Note that in these examples issuer of the coins has no special role after the coins were distributed, as these coins aren't supposed to be redeemed. Thus an argument that "you have to trust the issuer anyway" is not applicable here.
 
-Indeed, a closed club members might want to use colored coins specifically if they do not want for originator to have any special powers. After colored coins are created and distributed, club members can check each others card without issuer's involvement.
+Indeed, a closed club members might want to use colored coins specifically if they do not wish the originator to have any special powers. After colored coins are created and distributed, club members can check each other's card without the involvement of the issuer.
 
-In the fourth example, nominally the company itself it the issuer, but in practice, there is always a physical person who has a higher degree of control over the process. For example, a CTO might prepare software and hardware used for issuance, and he might save a private key (e.g. using a modified version of software) in order to have a backdoor. If a shareholder agreement specifies that a finite number of non-diluteable shares will be issued, and at later point a CTO, in disagreement with with other shareholders, issue additional shares, a colored coin based shareholder registry will be considered invalid.
+In the fourth example, nominally the company itself is the issuer, but in practice, there is always a particular person who has a higher degree of control over the process. For example, a CTO may prepare software and hardware used for issuance, and he could save a private key (e.g. using a modified version of software) in order to have a backdoor. If a shareholder agreement specifies that a finite number of non-diluteable shares will be issued, and at later point the CTO issues additional shares (in disagreement with the other shareholders), a colored coin based shareholder registry may be considered invalid.
 
 #### Problem 3: private key leak makes owner registry useless
 
