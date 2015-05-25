@@ -129,17 +129,17 @@ A fraudulent issuer might leak private keys on purpose, as it would allow him to
 
 #### Problem 4: No fine grained control over issuance
 
-OpenAssets protocol supports multi-sig scriptPubKeys, thus allowing configurations more secure than a single private key: e.g. its possible to implement a policy where signatures of three board members will be required to approve a new issue of shares.
+OpenAssets protocol supports multi-signature scriptPubKeys, thus allowing configurations more secure than a single private key: it is possible for example to implement a policy where signatures of three board members will be required to approve a new issue of shares.
 
-But there is a problem that users have no power but to accept new issuance, as long as it is properly signed.
+But there remains the problem that users have no power but to accept new issuance of coins, as long as it is properly signed.
 
-We already described a problem in the previous section: private keys might be stolen. In case with OpenAssets, it leads to immediate, irreparable damage.
+We already described a problem in the previous section: private keys might be stolen. In the case of OpenAssets, it leads to immediate, irreparable damage.
 
-But as was established during colored coin research in 2012-2013, cybersecurity risks can be mitigated through issuance policies. E.g it can be defined that new batches become effective only 5 days after they were published on the blockchain.
+But as was established during colored coin research in 2012-2013, cybersecurity risks can be mitigated through issuance policies. E.g., it can be defined that new batches become effective only 5 days after they were published on the blockchain.
 
-Let's consider the same scenario as was discussed in the previous section: Attacker, who have stolen issuing private keys, creates colored coins worth billions of US dollars. But he can't exchange them to bitcoins immediately. After this illegitimate transaction is published on the blockchain, issuer have 5 days to mitigate the damage warning users, traders and merchants.
+Let's consider the same scenario as was discussed in the previous section. An attacker, who have stolen the issuing private keys, creates colored coins worth billions of US dollars. But he can't exchange them to bitcoins immediately. After this illegitimate transaction is published on the blockchain, the legitimate issuer have 5 days to mitigate the damage by warning the users, traders and merchants.
 
-Thus in this case the attack might lead to a disruption of service, but it won't lead to irreparable financial damage done to the company itself, traders, users and merchants.
+Thus in this case the attack may lead to a disruption of service, but it won't lead to irreparable financial damage done to traders, users and merchants, nor to the company itself.
 
 #### Possible solutions
 
