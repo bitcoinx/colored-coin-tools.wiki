@@ -55,38 +55,38 @@ Moreover, OBC family of the protocols can be further improved with follow-the-sa
 
 ### Lack of non-reissuable assets
 
-OpenAssets assets are identified by a hash of isser's scriptPubKey. This allows the issuer to create as many issuance transactions as he wished to, at any time, which means that the total number of colored coins of a specific asset is not bounded.
+OpenAssets assets are identified by a hash of isser's scriptPubKey. This allows the issuer to create as many issuance transactions as he wished to, at any time, which means that the total number of colored coins of a specific asset is unbounded.
 
-Flavien Charlon claims that non-reissuable assets can be created by destroying a private key used during issuance, but since it is impossible to prove that the key was destroyed, de-facto it's not possible to guarantee that an asset is non-reissuable.
+Flavien Charlon claims that non-reissuable assets can be created by destroying a private key used during issuance, but since it is impossible to prove that the key was destroyed, de-facto it is impossible to guarantee that an asset is non-reissuable.
 
 #### Historic context
 
-Genesis-based and address-based issuance methods have been extensively discussed since the first colored coin standardization effort in Autumn of 2012. We found that address-based issuance makes follow-on issuance easy to implement, but it makes control over how many colored coins are issued hard (or impossible to implement), which creates problems both for an issuer and for holders.
+Genesis-based and address-based issuance methods have been extensively discussed since the first colored coin standardization effort in the Autumn of 2012. We found that address-based issuance makes follow-on issuance easy to implement, but it makes control over how many colored coins are issued hard (or impossible to implement), which creates problems both for an issuer and for holders.
 
 A clear solution to this problem was [proposed by Albert Hendriks](https://github.com/bitcoinx/colored-coin-tools/wiki/Define-coloring) in the April of 2013: he proposed to separate a notion of "color" and "asset". A color is a single, distinguishable batch of colored coins created in a single genesis transaction, and thus finite by definition. An asset is a set of colors.
 
-This allowed an unification of genesis-based and address-based approaches: colors are issued in genesis transactions, but asset can be associated with a particular address (or scriptPubKey), and thus client software can automatically identify all colors associated with a particular asset.
+This allowed an unification of genesis-based and address-based approaches: colors are issued in genesis transactions, but assets can be associated with a particular address (or scriptPubKey), and thus the client software can automatically identify all colors associated with a particular asset.
 
 Early versions of OpenAssets protocol had a notion of non-reissuable colors (particularly, those which were co-authored by Vitalik Buterin), but this was removed in the final version of the protocol.
 
 #### Problem 1: lack unique assets (smart property)
 
-Many applications require assets to be unique, e.g. when a colored coin is associated with a particular physical object. One example is a smart property: a device which can only controlled by its owner, who is identified by cryptographic means. Another example is property registry: a person who owns a real estate title can authenticate himself by cryptographical means.
+Many applications require assets to be unique, e.g., when a colored coin is associated with a particular physical object. One example is a smart property: a device which can only controlled by its owner, who is identified by cryptographic means. Another example is property registry: a person who owns a real estate title can authenticate himself by using cryptography.
 
 The whole point of using Bitcoin protocol for this kind of applications is that it enforces uniqueness during transfers (by preventing double-spending), thus making ownership tokens transferable (and thus sellable).
 
-This means that OpenAssets, which lacks a notion of unique assets, is unsuitable for this kind of applications. The fact that the issuer might destroy his private key is not a solution, as it's not possible to enforce or guarantee that. And if the issuer is able to issue more colored coins, he retains a control of the property, and thus make colored coin ownership tracking method no better than a centralized ownership tracking.
+This means that OpenAssets, which lacks a notion of unique assets, is unsuitable for this kind of applications. The fact that the issuer might destroy his private key is obviously not a solution, as it is not possible to enforce or guarantee that. And if the issuer is able to issue more colored coins, he retains control of the property, which means that using colored coin as an ownership tracking method is no better than using centralized ownership tracking.
 
-Let's consider a concrete example: In cases with genesis-based colored coins, a car manufacturer can embed a genesis hash (which identifies the color) into car's ownership check chip. Ownership token can later be transferred to the buyer, and nobody, nor even car manufacturer will be able to override this without removing the chip.
+Let's consider a concrete example: In cases with genesis-based colored coins, a car manufacturer can embed a genesis hash (which identifies the color) into car's ownership check chip. The ownership token can later be transferred to the buyer, and nobody, not even car manufacturer will be able to override this without removing the chip.
 
 On the other hand, address-based colored coin protocols, such as OpenAssets, leave a back door: the original issuer might retain a private key which can be used to create additional tokens, indistinguishable from the original one on the protocol level. The issuer might claim that the private key was destroyed, but this cannot be enforced. Even if the issuer willingly tries to destroy the private key, there is a number of ways how it might be leaked at later time:
 
- * the device which was used to create colored coins might be compromised
- * private key might remain on the device due to a hardware or software defect
+ * the device which was used to create the colored coins might be compromised
+ * private keys might remain on the device due to a hardware or software defect
  * keys can be leaked due to problems in PRNG
  * keys can be stolen by a rogue employee
 
-Thus we conclude that OpenAssets is fundamentally less secure for this kinds of applications.
+Thus we conclude that OpenAssets is fundamentally less secure for these kinds of applications.
 
 #### Problem 2: lack of finite assets
 
