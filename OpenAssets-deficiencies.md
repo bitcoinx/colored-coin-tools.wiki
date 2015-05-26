@@ -35,7 +35,7 @@ For example, suppose that a wallet is optimized to work with a specific asset of
 
 Similarly, when a ticket is bought for USD coloredcoin, the ticket verification device would need to go through the USD coloredcoin history, etc.
 
-Thus it can be inferred that OpenAssets is unsuitable for smart property and property market applications, which are considered to be some of the most practical colored coins applications.
+Thus it can be inferred that OpenAssets is unsuitable for smart property and exchange of digitally-represented assets, which are considered to be some of the most practical colored coins applications.
 
 But this also make it less useful for currency-like applications: if a currency based on OpenAssets protocol can't be used to buy smart property (unlike currency based on other colored coins protocols), it is less useful to its end users.
 
