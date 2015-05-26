@@ -101,7 +101,7 @@ Note that in these examples issuer of the coins has no special role after the co
 
 Indeed, a closed club members might want to use colored coins specifically if they do not wish the originator to have any special powers. After colored coins are created and distributed, club members can check each other's card without the involvement of the issuer.
 
-In the fourth example, nominally the company itself is the issuer, but in practice, there is always a particular person who has a higher degree of control over the process. For example, a CTO may prepare software and hardware used for issuance, and he could save a private key (e.g. using a modified version of software) in order to have a backdoor. If a shareholder agreement specifies that a finite number of non-diluteable shares will be issued, and at later point the CTO issues additional shares (in disagreement with the other shareholders), a colored coin based shareholder registry may be considered invalid.
+In the fourth example, nominally the company itself is the issuer, but in practice, there is always a particular person who has a higher degree of control over the process. For example, a CTO may prepare software and hardware used for issuance, and he could save a private key (e.g. using a modified version of software) in order to have a backdoor. If a shareholder agreement specifies that a finite number of non-diluteable shares will be issued, and at later point the CTO issues additional shares (in disagreement with the other shareholders), the state of the colored coins based shareholder registry will become inconsistent with the originating contract, leaving it un doubt whether whether the shares will retain any value.
 
 #### Problem 3: private key leakage makes owner registry useless
 
